@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sell Your Car – BidMyRide</title>
+    <meta name="description" content="Sell your car on BidMyRide. Tell us about yourself and your vehicle and we'll be in touch." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Konkhmer+Sleokchher&display=swap"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./index.css" />
+    <link rel="stylesheet" href="./auth.css" />
+    <link rel="stylesheet" href="./sell.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo" aria-label="BidMyRide home">
+          Bid<span class="logo-accent">M</span>yRide
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Open menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+
+        <div class="header-menu" id="site-nav">
+          <nav class="main-nav" aria-label="Main">
+            <a href="index.html#auctions">Auctions</a>
+            <a href="sell.html" aria-current="page">Sell Your Car</a>
+            <a href="index.html#events">Events</a>
+            <a href="about.html">About Us</a>
+          </nav>
+
+          <form class="search" role="search" action="#" onsubmit="return false;">
+            <label for="search-input" class="visually-hidden">Search for vehicles</label>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search for Vehicles (ex. Toyota, Honda, BMW)"
+            />
+          </form>
+
+          <button type="button" class="btn-signin">Sign In</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="container sell" tabindex="-1">
+      <header class="sell-intro">
+        <h1 class="sell-title">Tell Us About Your Ride</h1>
+        <p>
+          Please provide some basic information about yourself and the vehicle you wish to sell.
+          We'll also need a few details about the vehicle and at least three photos showing its
+          exterior and interior condition.
+        </p>
+        <p class="sell-intro-strong">We'll be in touch with you as soon as possible.</p>
+      </header>
+
+      <form id="sell-form" class="sell-form" novalidate>
+        <!-- ================= Your Details ================= -->
+        <section class="sf-card" aria-labelledby="sf-you-title">
+          <h2 class="sf-card-title" id="sf-you-title">Your Details</h2>
+
+          <fieldset class="sf-field">
+            <legend class="sf-label">Are you selling as a business or an individual?</legend>
+            <div class="sf-choice">
+              <label><input type="radio" name="sellerType" value="business" /><span>Business</span></label>
+              <label><input type="radio" name="sellerType" value="individual" checked /><span>Individual</span></label>
+            </div>
+          </fieldset>
+
+          <!-- Individual -->
+          <div class="sf-grid" data-seller="individual">
+            <div class="sf-field sf-span-6">
+              <label class="sf-label" for="sf-fullname">Full name</label>
+              <input class="sf-input" id="sf-fullname" name="fullName" type="text" autocomplete="name" maxlength="80" />
+            </div>
+            <div class="sf-field sf-span-3">
+              <label class="sf-label" for="sf-phone">Contact number</label>
+              <input class="sf-input" id="sf-phone" name="contactNumber" type="tel" autocomplete="tel" maxlength="20" placeholder="+94 77 123 4567" />
+            </div>
+            <div class="sf-field sf-span-3">
+              <label class="sf-label" for="sf-email">Email address</label>
+              <input class="sf-input" id="sf-email" name="email" type="email" autocomplete="email" maxlength="254" spellcheck="false" placeholder="you@example.com" />
+            </div>
+            <div class="sf-field sf-span-3">
+              <label class="sf-label" for="sf-tin">TIN number</label>
+              <input class="sf-input" id="sf-tin" name="tin" type="text" maxlength="20" autocomplete="off" spellcheck="false" />
+              <p class="sf-hint">Your Taxpayer Identification Number.</p>
+            </div>
+          </div>
+
+          <!-- Business -->
+          <div class="sf-grid" data-seller="business" hidden>
+            <div class="sf-field sf-span-3">
+              <label class="sf-label" for="sf-bizname">Business name</label>
+              <input class="sf-input" id="sf-bizname" name="businessName" type="text" autocomplete="organization" maxlength="120" />
+            </div>
+            <div class="sf-field sf-span-3">
+              <label class="sf-label" for="sf-bizreg">Business registration number</label>
+              <input class="sf-input" id="sf-bizreg" name="businessRegNumber" type="text" maxlength="30" autocomplete="off" spellcheck="false" />
+            </div>
+            <div class="sf-field sf-span-6">
+              <label class="sf-label" for="sf-owner">Owner name</label>
+              <input class="sf-input" id="sf-owner" name="ownerName" type="text" autocomplete="name" maxlength="80" />
+            </div>
+            <div class="sf-field sf-span-3">
+              <label class="sf-label" for="sf-bizphone">Contact number</label>
+              <input class="sf-input" id="sf-bizphone" name="businessContactNumber" type="tel" autocomplete="tel" maxlength="20" placeholder="+94 11 234 5678" />
+            </div>
+            <div class="sf-field sf-span-3">
+              <label class="sf-label" for="sf-bizemail">Email address</label>
+              <input class="sf-input" id="sf-bizemail" name="businessEmail" type="email" autocomplete="email" maxlength="254" spellcheck="false" placeholder="sales@yourbusiness.com" />
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= Car Details ================= -->
+        <section class="sf-card" aria-labelledby="sf-car-title">
+          <h2 class="sf-card-title" id="sf-car-title">Car Details</h2>
+
+          <div class="sf-grid">
+            <div class="sf-field sf-span-6">
+              <label class="sf-label" for="sf-vin">VIN / chassis number</label>
+              <div class="sf-vin-row">
+                <input class="sf-input sf-vin" id="sf-vin" name="vin" type="text" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 1HGCM82633A004352 or JZA80-1234567" />
+                <button type="button" class="sf-btn-check">Check</button>
+              </div>
+              <p class="sf-hint">Found on the dashboard by the windscreen or on the driver's door frame. Letters, numbers and dashes (-) are allowed. For standard 17-character VINs, press Check to fill in the details below automatically.</p>
+              <p class="sf-vin-status" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="sf-field sf-span-2">
+              <label class="sf-label" for="sf-year">Year</label>
+              <select class="sf-input" id="sf-year" name="year">
+                <option value="">Select year</option>
+                <!-- 1900–2100 added by sell.js -->
+              </select>
+            </div>
+            <div class="sf-field sf-span-2">
+              <label class="sf-label" for="sf-make">Make</label>
+              <input class="sf-input" id="sf-make" name="make" type="text" maxlength="40" placeholder="e.g. Toyota" />
+            </div>
+            <div class="sf-field sf-span-2">
+              <label class="sf-label" for="sf-model">Model</label>
+              <input class="sf-input" id="sf-model" name="model" type="text" maxlength="60" placeholder="e.g. Supra" />
+            </div>
+
+            <div class="sf-field sf-span-3">
+              <label class="sf-label" for="sf-trim">Trim <span class="sf-optional">(optional)</span></label>
+              <input class="sf-input" id="sf-trim" name="trim" type="text" maxlength="60" placeholder="e.g. RZ Twin Turbo" />
+            </div>
+            <div class="sf-field sf-span-3">
+              <label class="sf-label" for="sf-body">Body style</label>
+              <select class="sf-input" id="sf-body" name="bodyStyle">
+                <option value="">Select body style</option>
+                <option>Sedan</option>
+                <option>Coupe</option>
+                <option>Hatchback</option>
+                <option>Wagon</option>
+                <option>Convertible</option>
+                <option>SUV</option>
+                <option>Pickup truck</option>
+                <option>Van / Minivan</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="sf-field sf-span-2">
+              <label class="sf-label" for="sf-engine">Engine capacity</label>
+              <div class="sf-suffix">
+                <input class="sf-input" id="sf-engine" name="engineCc" type="text" inputmode="numeric" maxlength="6" placeholder="e.g. 2,998" />
+                <span aria-hidden="true">cc</span>
+              </div>
+              <p class="sf-hint">Electric car? Enter 0.</p>
+            </div>
+            <div class="sf-field sf-span-2">
+              <label class="sf-label" for="sf-trans">Transmission</label>
+              <select class="sf-input" id="sf-trans" name="transmission">
+                <option value="">Select transmission</option>
+                <option>Manual</option>
+                <option>Automatic</option>
+                <option>CVT</option>
+                <option>Dual-clutch</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="sf-field sf-span-2">
+              <label class="sf-label" for="sf-mileage">Mileage</label>
+              <div class="sf-suffix">
+                <input class="sf-input" id="sf-mileage" name="mileage" type="text" inputmode="numeric" maxlength="9" placeholder="e.g. 85,000" />
+                <span aria-hidden="true">km</span>
+              </div>
+            </div>
+
+            <div class="sf-field sf-span-6">
+              <label class="sf-label" for="sf-features">Additional features &amp; options <span class="sf-optional">(optional)</span></label>
+              <textarea class="sf-input sf-textarea" id="sf-features" name="features" rows="3" maxlength="2000" placeholder="Sunroof, leather seats, recent service, new tyres…"></textarea>
+            </div>
+
+            <fieldset class="sf-field sf-span-6">
+              <legend class="sf-label">Has the car been modified?</legend>
+              <div class="sf-choice">
+                <label><input type="radio" name="modified" value="yes" /><span>Yes</span></label>
+                <label><input type="radio" name="modified" value="no" /><span>No</span></label>
+              </div>
+            </fieldset>
+
+            <div class="sf-field sf-span-6" data-show-if="modified" hidden>
+              <label class="sf-label" for="sf-mods">Please explain the modifications in detail</label>
+              <textarea class="sf-input sf-textarea" id="sf-mods" name="modifications" rows="4" maxlength="3000" placeholder="List the parts, who installed them and roughly when…"></textarea>
+            </div>
+
+            <div class="sf-field sf-span-6">
+              <label class="sf-label" for="sf-location">Where is the car located?</label>
+              <input class="sf-input" id="sf-location" name="location" type="text" autocomplete="address-level2" maxlength="100" placeholder="City" />
+            </div>
+
+            <!-- Reserve / No Reserve -->
+            <fieldset class="sf-field sf-span-6">
+              <legend class="sf-label">Reserve or No Reserve?</legend>
+              <div class="sf-choice">
+                <label><input type="radio" name="reserve" value="yes" /><span>Reserve</span></label>
+                <label><input type="radio" name="reserve" value="no" /><span>No Reserve</span></label>
+              </div>
+              <p class="sf-hint"><strong>Reserve:</strong> you set a starting price and bids must start there. <strong>No Reserve:</strong> no starting price – bidding opens at $100 and the car sells to the highest bidder.</p>
+            </fieldset>
+
+            <div class="sf-field sf-span-3" data-show-if="reserve" hidden>
+              <label class="sf-label" for="sf-reserve-price">Your starting price</label>
+              <div class="sf-prefix">
+                <span aria-hidden="true">$</span>
+                <input class="sf-input" id="sf-reserve-price" name="reservePrice" type="text" inputmode="numeric" maxlength="12" placeholder="e.g. 15,000" />
+              </div>
+            </div>
+
+            <!-- Photos -->
+            <div class="sf-field sf-span-6" data-field="photos">
+              <span class="sf-label" id="sf-photos-label">Upload at least 3 photos showing the car's interior and exterior condition</span>
+              <label class="sf-drop" for="sf-photos">
+                <input class="visually-hidden" id="sf-photos" type="file" accept="image/*" multiple aria-labelledby="sf-photos-label" />
+                <svg class="sf-drop-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5" />
+                  <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+                </svg>
+                <span class="sf-drop-title"><strong>Click to upload</strong> or drag and drop photos here</span>
+                <span class="sf-drop-sub">JPG, PNG, WEBP or HEIC · up to 15 MB each · max 30 photos</span>
+              </label>
+              <p class="sf-photo-count" aria-live="polite"></p>
+              <ul class="sf-photos" aria-label="Selected photos"></ul>
+            </div>
+
+            <!-- Videos (optional) -->
+            <div class="sf-field sf-span-6" data-field="videos">
+              <span class="sf-label" id="sf-videos-label">Add videos <span class="sf-optional">(optional)</span></span>
+              <label class="sf-drop sf-drop-videos" for="sf-videos">
+                <input class="visually-hidden" id="sf-videos" type="file" accept="video/*,.mov,.mp4,.m4v,.webm,.3gp" multiple aria-labelledby="sf-videos-label" />
+                <svg class="sf-drop-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="2.5" y="6" width="13" height="12" rx="2.5" />
+                  <path d="M15.5 10.5 21 7.5v9l-5.5-3" />
+                </svg>
+                <span class="sf-drop-title"><strong>Click to upload</strong> or drag and drop videos here</span>
+                <span class="sf-drop-sub">MP4, MOV or WEBM · up to 50 MB each (about 30–60 seconds) · max 3 videos</span>
+              </label>
+              <p class="sf-hint">A walkaround, cold start or short driving video helps your car sell.</p>
+              <p class="sf-video-count" aria-live="polite"></p>
+              <ul class="sf-photos sf-videos" aria-label="Selected videos"></ul>
+            </div>
+
+            <div class="sf-field sf-span-6">
+              <label class="sf-label" for="sf-video-links">Longer videos? Paste links here <span class="sf-optional">(optional)</span></label>
+              <textarea class="sf-input sf-textarea" id="sf-video-links" name="videoLinks" rows="2" maxlength="1000" placeholder="YouTube or Google Drive links – one per line"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- Listing options: featured + urgent auction (extra fees, paid after the sale) -->
+        <section class="sf-card" aria-labelledby="sf-options-title">
+          <h2 class="sf-card-title" id="sf-options-title">Listing Options</h2>
+
+          <div class="sf-grid">
+            <fieldset class="sf-field sf-span-6">
+              <legend class="sf-label">Do you want your listing featured?</legend>
+              <div class="sf-choice">
+                <label><input type="radio" name="featured" value="yes" /><span>Yes, feature it</span></label>
+                <label><input type="radio" name="featured" value="no" checked /><span>No</span></label>
+              </div>
+              <p class="sf-note">
+                <strong>Featured listings</strong> are shown in the slider at the top of our home page, so more bidders see them.
+                <strong>Additional fee: <span data-fee="featured"></span></strong> – nothing to pay now. It's deducted from your sale amount after the auction ends.
+              </p>
+            </fieldset>
+
+            <fieldset class="sf-field sf-span-6">
+              <legend class="sf-label">Is this an urgent auction?</legend>
+              <div class="sf-choice">
+                <label><input type="radio" name="urgent" value="yes" /><span>Yes, it's urgent</span></label>
+                <label><input type="radio" name="urgent" value="no" checked /><span>No, standard auction</span></label>
+              </div>
+              <p class="sf-note">
+                <strong>Urgent auctions</strong> go live as soon as we've checked your details and end at the time you choose – for example tomorrow.
+                They're also shown at the top of our home page.
+                <strong>Additional fee: <span data-fee="urgent"></span></strong> – deducted from your sale amount after the auction ends.
+              </p>
+            </fieldset>
+
+            <div class="sf-field sf-span-3" data-show-if="urgent" hidden>
+              <label class="sf-label" for="sf-urgent-ends">When should your auction end?</label>
+              <input class="sf-input" id="sf-urgent-ends" name="urgentEnds" type="datetime-local" />
+              <p class="sf-hint">Your local time. At least 12 hours from now, so we have time to check your listing.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="sf-submit-row">
+          <p class="sf-form-error" role="alert"></p>
+          <button type="submit" class="sf-submit">Submit Vehicle</button>
+        </div>
+      </form>
+
+      <!-- Shown after a successful submit -->
+      <section class="sf-card sf-done" hidden tabindex="-1" aria-labelledby="sf-done-title">
+        <svg class="sf-done-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+        <h2 class="sf-card-title" id="sf-done-title">Thanks, we've got your details!</h2>
+        <p class="sf-done-text"></p>
+        <div class="sf-done-actions">
+          <a class="sf-btn-secondary" href="index.html#auctions">Browse Auctions</a>
+          <button type="button" class="sf-submit sf-again">Submit Another Vehicle</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a href="index.html" class="logo">Bid<span class="logo-accent">M</span>yRide</a>
+        <p class="footer-credit">Designed &amp; Developed By Keshara Senevirathna</p>
+      </div>
+    </footer>
+
+    <script src="./common.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+    <script src="./supabase-config.js"></script>
+    <script src="./db.js"></script>
+    <script src="./auth.js"></script>
+    <script src="./sell.js"></script>
+  </body>
+</html>

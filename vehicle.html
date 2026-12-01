@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vehicle – BidMyRide</title>
+    <meta name="description" content="Vehicle auction details on BidMyRide." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Konkhmer+Sleokchher&display=swap"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./index.css" />
+    <link rel="stylesheet" href="./auth.css" />
+    <link rel="stylesheet" href="./vehicle.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo" aria-label="BidMyRide home">
+          Bid<span class="logo-accent">M</span>yRide
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Open menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+
+        <div class="header-menu" id="site-nav">
+          <nav class="main-nav" aria-label="Main">
+            <a href="index.html#auctions">Auctions</a>
+            <a href="sell.html">Sell Your Car</a>
+            <a href="index.html#events">Events</a>
+            <a href="about.html">About Us</a>
+          </nav>
+
+          <form class="search" role="search" action="#" onsubmit="return false;">
+            <label for="search-input" class="visually-hidden">Search for vehicles</label>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search for Vehicles (ex. Toyota, Honda, BMW)"
+            />
+          </form>
+
+          <button type="button" class="btn-signin">Sign In</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Everything inside #main is filled in by vehicle.js from vehicles.js -->
+    <main id="main" class="container vd" tabindex="-1">
+      <noscript><p class="vd-empty">Please enable JavaScript to view this listing.</p></noscript>
+    </main>
+
+    <!-- Fullscreen photo viewer -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+      <button class="lb-btn lb-close" type="button" aria-label="Close">&times;</button>
+      <button class="lb-btn lb-prev" type="button" aria-label="Previous photo">&#8249;</button>
+      <figure class="lb-stage">
+        <img class="lb-img" alt="" />
+        <figcaption class="lb-count"></figcaption>
+      </figure>
+      <button class="lb-btn lb-next" type="button" aria-label="Next photo">&#8250;</button>
+    </div>
+
+    <!-- Place bid dialog -->
+    <dialog class="bid-dialog" id="bid-dialog" aria-labelledby="bid-dialog-title">
+      <form class="bid-form" method="dialog" novalidate>
+        <h2 id="bid-dialog-title" class="bid-dialog-title">Place a Bid</h2>
+        <p class="bid-dialog-car"></p>
+        <p class="bid-dialog-current"><span>Current bid</span> <strong></strong></p>
+        <p class="bid-as">Bidding as <strong></strong></p>
+        <label class="bid-label" for="bid-amount">Your bid (USD)</label>
+        <div class="bid-input-wrap">
+          <span aria-hidden="true">$</span>
+          <input id="bid-amount" name="amount" type="number" inputmode="numeric" step="1" required />
+        </div>
+        <p class="bid-hint"></p>
+        <p class="bid-error" role="alert"></p>
+        <div class="bid-actions">
+          <button type="button" class="btn-ghost" value="cancel">Cancel</button>
+          <button type="submit" class="btn-bid">Confirm Bid</button>
+        </div>
+      </form>
+    </dialog>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a href="index.html" class="logo">Bid<span class="logo-accent">M</span>yRide</a>
+        <p class="footer-credit">Designed &amp; Developed By Keshara Senevirathna</p>
+      </div>
+    </footer>
+
+    <script src="./vehicles.js"></script>
+    <script src="./common.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+    <script src="./supabase-config.js"></script>
+    <script src="./db.js"></script>
+    <script src="./auth.js"></script>
+    <script src="./vehicle.js"></script>
+  </body>
+</html>

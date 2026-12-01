@@ -1,0 +1,694 @@
+/* ===================== Sell Your Car page ===================== */
+
+:root {
+  --ash: #2b2b2b;
+  --ash-line: #3a3a3a;
+  --muted: #a3a3a3;
+  --sf-card: #1c1c1c;
+  --sf-input: #0d0d0d;
+  --sf-input-line: #3c3c3c;
+  --sf-ok: #3ccf6e;
+  --sf-bad: #ff6b63;
+}
+
+.main-nav a[aria-current="page"] {
+  color: #fff;
+}
+
+/* Grid/flex display rules below must not override the hidden attribute */
+.sell [hidden] {
+  display: none !important;
+}
+
+.sell {
+  width: min(760px, 100% - 32px);
+  padding-block: 24px 96px;
+}
+
+/* ---------- Intro ---------- */
+.sell-intro {
+  margin-bottom: 32px;
+}
+
+.sell-title {
+  margin-bottom: 16px;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.sell-intro p {
+  max-width: 620px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.sell-intro .sell-intro-strong {
+  margin-top: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* ---------- Cards ---------- */
+.sell-form {
+  display: grid;
+  gap: 24px;
+}
+
+.sf-card {
+  padding: 28px;
+  border: 1px solid #2a2a2a;
+  border-radius: 14px;
+  background: var(--sf-card);
+}
+
+.sf-card-title {
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #2e2e2e;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+}
+
+/* 6-column grid so fields can sit 1, 2 or 3 to a row */
+.sf-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px 16px;
+}
+
+.sf-card > .sf-field ~ .sf-grid {
+  margin-top: 22px;
+}
+
+.sf-span-2 { grid-column: span 2; }
+.sf-span-3 { grid-column: span 3; }
+.sf-span-6 { grid-column: 1 / -1; }
+
+/* ---------- Fields ---------- */
+.sf-field {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.sf-label {
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #e6e6e6;
+}
+
+/* Grid gap doesn't apply to a fieldset's legend */
+legend.sf-label {
+  margin-bottom: 10px;
+}
+
+.sf-optional {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.sf-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--sf-input-line);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: #fff;
+  background: var(--sf-input);
+  transition: border-color 0.15s ease;
+}
+
+.sf-input::placeholder {
+  color: #6f6f6f;
+}
+
+.sf-input:hover {
+  border-color: #555;
+}
+
+.sf-input:focus {
+  outline: none;
+  border-color: #fff;
+}
+
+select.sf-input {
+  padding-right: 38px;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23bbb' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 12px 8px;
+  cursor: pointer;
+}
+
+select.sf-input option {
+  color: #fff;
+  background: #1c1c1c;
+}
+
+.sf-textarea {
+  height: auto;
+  min-height: 96px;
+  padding: 12px 14px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.sf-input[aria-invalid="true"] {
+  border-color: var(--sf-bad);
+}
+
+.sf-hint {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.sf-error {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sf-bad);
+}
+
+.sf-error:empty {
+  display: none;
+}
+
+/* Number with a unit on the right */
+.sf-suffix {
+  position: relative;
+}
+
+.sf-suffix .sf-input {
+  padding-right: 46px;
+}
+
+.sf-suffix span {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  font-size: 13px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+/* Number with a unit on the left ($) */
+.sf-prefix {
+  position: relative;
+}
+
+.sf-prefix .sf-input {
+  padding-left: 30px;
+}
+
+.sf-prefix span {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.sf-hint strong {
+  font-weight: 600;
+  color: #fff;
+}
+
+/* Fee notes under Featured / Urgent */
+.sf-note {
+  margin-top: 4px;
+  padding: 12px 14px;
+  border: 1px solid rgba(240, 180, 41, 0.35);
+  border-left: 3px solid #f0b429;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #d9d9d9;
+  background: rgba(240, 180, 41, 0.07);
+}
+
+.sf-note strong {
+  font-weight: 600;
+  color: #fff;
+}
+
+/* ---------- Pill toggles (Business / Individual, Yes / No) ---------- */
+.sf-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sf-choice label {
+  position: relative;
+  cursor: pointer;
+}
+
+.sf-choice input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.sf-choice span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 108px;
+  height: 38px;
+  padding: 0 18px;
+  border: 1px solid var(--ash-line);
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #d8d8d8;
+  background: var(--ash);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.sf-choice label:hover span {
+  border-color: #5a5a5a;
+  color: #fff;
+}
+
+.sf-choice input:checked + span {
+  border-color: var(--color-accent);
+  color: #fff;
+  background: var(--color-accent);
+}
+
+.sf-choice input:focus-visible + span {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.sf-choice.is-invalid span {
+  border-color: var(--sf-bad);
+}
+
+/* ---------- VIN + Check ---------- */
+.sf-vin-row {
+  display: flex;
+  gap: 10px;
+}
+
+.sf-vin {
+  flex: 1;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sf-vin::placeholder {
+  font-family: var(--font-body);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.sf-btn-check {
+  flex-shrink: 0;
+  min-width: 96px;
+  height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 8px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  line-height: 1;
+  color: #fff;
+  background: var(--color-blue);
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.sf-btn-check:hover {
+  filter: brightness(1.12);
+}
+
+.sf-btn-check:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.sf-vin-status {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.sf-vin-status:empty {
+  display: none;
+}
+
+.sf-vin-status.is-ok { color: var(--sf-ok); }
+.sf-vin-status.is-warn { color: #ffd27a; }
+.sf-vin-status.is-bad { color: var(--sf-bad); }
+
+/* ---------- Photo upload ---------- */
+.sf-drop {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 32px 20px;
+  border: 1.5px dashed #4a4a4a;
+  border-radius: 12px;
+  text-align: center;
+  background: var(--sf-input);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.sf-drop:hover,
+.sf-drop.is-dragover {
+  border-color: var(--color-accent);
+  background: rgba(255, 8, 0, 0.06);
+}
+
+.sf-drop:focus-within {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.sf-drop.is-invalid {
+  border-color: var(--sf-bad);
+}
+
+.sf-drop-icon {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 4px;
+  fill: none;
+  stroke: #cfcfcf;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sf-drop-title {
+  font-size: 14px;
+  color: #e6e6e6;
+}
+
+.sf-drop-title strong {
+  color: var(--color-accent);
+}
+
+.sf-drop-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.sf-photo-count,
+.sf-video-count {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.sf-photo-count:empty,
+.sf-video-count:empty {
+  display: none;
+}
+
+.sf-photo-count.is-ok,
+.sf-video-count.is-ok {
+  color: var(--sf-ok);
+}
+
+/* Video tiles: first frame as a thumbnail, length + size in the corner */
+.sf-photos.sf-videos {
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+.sf-photo.sf-video {
+  aspect-ratio: 16 / 9;
+}
+
+.sf-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+
+.sf-video-info {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  padding: 3px 7px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.sf-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sf-photos:empty {
+  display: none;
+}
+
+.sf-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #2a2a2a;
+}
+
+.sf-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sf-photo-name {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 8px;
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.sf-photo-remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  font-size: 18px;
+  line-height: 1;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.72);
+  cursor: pointer;
+}
+
+.sf-photo-remove:hover {
+  background: var(--color-accent);
+}
+
+.sf-photo-cover,
+.sf-photo-make-cover {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 4px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.sf-photo-cover {
+  background: var(--color-accent);
+}
+
+.sf-photo-make-cover {
+  background: rgba(0, 0, 0, 0.72);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.sf-photo:hover .sf-photo-make-cover,
+.sf-photo-make-cover:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .sf-photo-make-cover {
+    opacity: 1;
+  }
+}
+
+/* ---------- Submit ---------- */
+.sf-submit-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.sf-form-error {
+  margin-right: auto;
+  font-size: 14px;
+  color: var(--sf-bad);
+}
+
+.sf-form-error:empty {
+  display: none;
+}
+
+.sf-submit {
+  height: 46px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 23px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1;
+  color: #fff;
+  background: var(--color-accent);
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.sf-submit:hover {
+  filter: brightness(1.1);
+}
+
+.sf-submit:active {
+  transform: translateY(1px);
+}
+
+.sf-submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* ---------- Success ---------- */
+.sf-done {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding-block: 48px;
+  text-align: center;
+}
+
+.sf-done[hidden] {
+  display: none;
+}
+
+.sf-done:focus {
+  outline: none;
+}
+
+.sf-done .sf-card-title {
+  margin-bottom: 8px;
+  padding-bottom: 0;
+  border: 0;
+}
+
+.sf-done-icon {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: 50%;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  background: var(--color-accent);
+}
+
+.sf-done-text {
+  max-width: 480px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.sf-done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.sf-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  height: 46px;
+  padding: 0 24px;
+  border: 1px solid #444;
+  border-radius: 23px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.sf-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .sf-card {
+    padding: 20px 16px;
+  }
+
+  .sf-span-2,
+  .sf-span-3 {
+    grid-column: 1 / -1;
+  }
+
+  .sf-choice label {
+    flex: 1;
+  }
+
+  .sf-choice span {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .sf-submit-row .sf-submit {
+    width: 100%;
+  }
+}

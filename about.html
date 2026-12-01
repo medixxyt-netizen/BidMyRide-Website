@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us – BidMyRide</title>
+    <meta name="description" content="BidMyRide was founded by Keshara Senevirathna out of a lifelong passion for automobiles." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Konkhmer+Sleokchher&display=swap"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./index.css" />
+    <link rel="stylesheet" href="./auth.css" />
+    <link rel="stylesheet" href="./about.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo" aria-label="BidMyRide home">
+          Bid<span class="logo-accent">M</span>yRide
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Open menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+
+        <div class="header-menu" id="site-nav">
+          <nav class="main-nav" aria-label="Main">
+            <a href="index.html#auctions">Auctions</a>
+            <a href="sell.html">Sell Your Car</a>
+            <a href="index.html#events">Events</a>
+            <a href="about.html" aria-current="page">About Us</a>
+          </nav>
+
+          <form class="search" role="search" action="#" onsubmit="return false;">
+            <label for="search-input" class="visually-hidden">Search for vehicles</label>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search for Vehicles (ex. Toyota, Honda, BMW)"
+            />
+          </form>
+
+          <button type="button" class="btn-signin">Sign In</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="container about" tabindex="-1">
+      <article>
+        <header class="about-head">
+          <h1 class="about-title">About Us</h1>
+          <p class="about-tagline">Built on Passion. Driven by <span class="logo-accent">Purpose.</span></p>
+        </header>
+
+        <div class="about-body">
+          <p>
+            This platform was founded by <strong>Keshara Senevirathna</strong>, driven by a lifelong
+            passion for automobiles and everything related to the world of vehicles.
+          </p>
+          <p>
+            My fascination with vehicles started when I was just a young child. What began as a simple
+            interest gradually grew into a genuine passion for cars, motorcycles, automotive technology,
+            and the automotive industry as a whole.
+          </p>
+          <p>
+            As I grew older, I realized that buying and selling vehicles should be more than just a
+            transaction. It should be a smooth, transparent, and enjoyable experience for everyone
+            involved. That vision inspired me to create this platform – a place where vehicle owners,
+            buyers, and automotive enthusiasts can come together.
+          </p>
+          <p>
+            Our goal is to make discovering, buying, and selling vehicles easier by providing a
+            user-friendly platform where people can showcase their vehicles, explore opportunities, and
+            connect with potential buyers. Whether you're selling your first car, searching for your
+            dream vehicle, or simply exploring the automotive world, we want to make your experience
+            worthwhile.
+          </p>
+          <p>
+            This is more than just a website. It's a project built from a childhood passion, a love for
+            automobiles, and a vision to bring the automotive community closer together.
+          </p>
+          <p class="about-closing">Welcome to our journey. We're just getting started.</p>
+        </div>
+
+        <footer class="about-founder">
+          <!-- Put your photo at public/about/keshara.jpg – until then your initials are shown. -->
+          <div class="about-photo ph" data-initials="KS">
+            <img src="public/about/keshara.jpg" alt="Keshara Senevirathna" width="88" height="88" onerror="this.parentNode.classList.add('is-missing')" />
+          </div>
+          <div>
+            <p class="about-name">Keshara Senevirathna</p>
+            <p class="about-role">
+              The creator of <span class="about-brand">Bid<span class="logo-accent">M</span>yRide</span>
+            </p>
+          </div>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a href="index.html" class="logo">Bid<span class="logo-accent">M</span>yRide</a>
+        <p class="footer-credit">Designed &amp; Developed By Keshara Senevirathna</p>
+      </div>
+    </footer>
+
+    <script src="./common.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+    <script src="./supabase-config.js"></script>
+    <script src="./db.js"></script>
+    <script src="./auth.js"></script>
+  </body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin – BidMyRide</title>
+    <meta name="robots" content="noindex, nofollow" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Konkhmer+Sleokchher&display=swap"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./index.css" />
+    <link rel="stylesheet" href="./auth.css" />
+    <link rel="stylesheet" href="./sell.css" />
+    <link rel="stylesheet" href="./admin.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo" aria-label="BidMyRide home">
+          Bid<span class="logo-accent">M</span>yRide
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Open menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+
+        <div class="header-menu" id="site-nav">
+          <nav class="main-nav" aria-label="Main">
+            <a href="index.html#auctions">Auctions</a>
+            <a href="sell.html">Sell Your Car</a>
+            <a href="index.html#events">Events</a>
+            <a href="about.html">About Us</a>
+          </nav>
+
+          <form class="search" role="search" action="#" onsubmit="return false;">
+            <label for="search-input" class="visually-hidden">Search for vehicles</label>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search for Vehicles (ex. Toyota, Honda, BMW)"
+            />
+          </form>
+
+          <button type="button" class="btn-signin">Sign In</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Built by admin.js: only works for accounts in the admins table -->
+    <main id="main" class="container admin" tabindex="-1">
+      <h1 class="sell-title">Admin</h1>
+      <div id="admin-root">
+        <p class="ad-note">Checking your account…</p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a href="index.html" class="logo">Bid<span class="logo-accent">M</span>yRide</a>
+        <p class="footer-credit">Designed &amp; Developed By Keshara Senevirathna</p>
+      </div>
+    </footer>
+
+    <script src="./vehicles.js"></script>
+    <script src="./common.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+    <script src="./supabase-config.js"></script>
+    <script src="./db.js"></script>
+    <script src="./auth.js"></script>
+    <script src="./admin.js"></script>
+  </body>
+</html>
