@@ -1137,9 +1137,13 @@
           after();
         })
         .catch(function (e) {
+          var stage = b.textContent; // "Uploading 2 of 5…" or "Saving…"
           b.disabled = false;
           b.textContent = label;
-          alert(DB.message(e, "Couldn't add the photos."));
+          var detail = e && (e.message || e.error_description || e.error || e.details || (typeof e === "string" ? e : ""));
+          alert(DB.message(e, "Couldn't add the photos.") +
+            (detail ? "\n\nDetails: " + detail + (e.code ? " (" + e.code + ")" : "") + (e.hint ? "\nHint: " + e.hint : "") : "") +
+            "\n\nStep: " + stage);
         });
     });
     return b;
