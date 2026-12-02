@@ -175,6 +175,11 @@
       var rows = check(res).map(rowToVehicle);
       var ids = {};
       rows.forEach(function (r) { ids[r.id] = true; });
+      // A built-in car saved in the database keeps its example bids/comments from vehicles.js
+      base.forEach(function (v) {
+        if (!ids[v.id] || !v.activity) return;
+        rows.forEach(function (r) { if (r.id === v.id && !r.activity) r.activity = v.activity; });
+      });
       var all = base.filter(function (v) { return !ids[v.id]; }).concat(rows);
       window.VEHICLES = all;
       return all;

@@ -16,6 +16,8 @@
   if (!root) return;
 
   var MEDIA_BUCKET = "listing-media";
+  // The cars written in vehicles.js (copied before anything adds database cars to the list)
+  var BUILTIN = (window.VEHICLES || []).filter(function (v) { return !v.fromDb; });
   var STATUS_LABEL = { new: "New", contacted: "Contacted", listed: "Published", rejected: "Rejected" };
   var YT_RE = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/i;
 
@@ -79,7 +81,7 @@
   /* ------------------------------------------------------------------ */
 
   function renderShell() {
-    var tabs = h("div", { class: "ad-tabs" }, [tabButton("subs", "Submissions"), tabButton("live", "Published cars")]);
+    var tabs = h("div", { class: "ad-tabs" }, [tabButton("subs", "Submissions"), tabButton("live", "Published cars"), tabButton("builtin", "Built-in cars")]);
     body = h("div", { class: "ad-body" });
     root.replaceChildren(tabs, body);
   }
@@ -96,6 +98,7 @@
       b.setAttribute("aria-pressed", String(b.getAttribute("data-tab") === id));
     });
     if (id === "subs") loadSubs();
+    else if (id === "builtin") loadBuiltin();
     else loadLive();
   }
 
@@ -1073,6 +1076,26 @@
 
   // Upload more photos to a published car; they're added after its current photos
   function addPhotosButton(a) {
+    return uploadPhotosButton(a, function (urls) {
+      // Read the current list again so nothing added meanwhile is lost
+      return sb.from("auctions").select("photos").eq("id", a.id).single().then(function (res) {
+        if (res.error) throw res.error;
+        var photos = asList(res.data.photos).concat(urls);
+        return sb.from("auctions").update({ photos: photos }).eq("id", a.id).then(function (r) {
+          if (r.error) throw r.error;
+        });
+      });
+    }, loadLive);
+  }
+
+  function asList(x) {
+    if (Array.isArray(x)) return x;
+    if (typeof x === "string") { try { var p = JSON.parse(x); return Array.isArray(p) ? p : []; } catch (e) { return []; } }
+    return [];
+  }
+
+  // Picks photos, uploads them to listing-media/<car id>/, then calls save(urls)
+  function uploadPhotosButton(a, save, after) {
     var label = "Add photos";
     var b = h("button", { type: "button", class: "sf-btn-secondary ad-btn", text: label });
     var input = h("input", { type: "file", accept: "image/jpeg,image/png,image/webp", multiple: true, hidden: true });
@@ -1107,19 +1130,11 @@
       chain
         .then(function () {
           b.textContent = "Saving…";
-          // Read the current list again so nothing added meanwhile is lost
-          return sb.from("auctions").select("photos").eq("id", a.id).single();
-        })
-        .then(function (res) {
-          if (res.error) throw res.error;
-          var photos = (res.data.photos || []).concat(urls);
-          return sb.from("auctions").update({ photos: photos }).eq("id", a.id).then(function (r) {
-            if (r.error) throw r.error;
-          });
+          return save(urls);
         })
         .then(function () {
           alert(files.length + " photo" + (files.length > 1 ? "s" : "") + " added to \"" + a.title + "\".");
-          loadLive();
+          after();
         })
         .catch(function (e) {
           b.disabled = false;
@@ -1128,6 +1143,107 @@
         });
     });
     return b;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Built-in cars (the ones written in vehicles.js)                      */
+  /* Adding photos saves the car in the database (listed = true), which   */
+  /* then replaces its vehicles.js entry on the website. Its photo paths   */
+  /* in vehicles.js that don't load (missing files) are dropped.          */
+  /* ------------------------------------------------------------------ */
+
+  function loadBuiltin() {
+    body.replaceChildren(note("Loading built-in cars…"));
+    if (!BUILTIN.length) return body.replaceChildren(note("There are no built-in cars in vehicles.js."));
+    sb.from("auctions").select("id,listed,photos").in("id", BUILTIN.map(function (v) { return v.id; }))
+      .then(function (res) {
+        if (res.error) throw res.error;
+        var rows = {};
+        (res.data || []).forEach(function (r) { rows[r.id] = r; });
+        if (tab !== "builtin") return;
+        body.replaceChildren(
+          note("Cars written in vehicles.js. Adding photos here saves the car in the database, and from then on the website shows the database copy " +
+            "(photos that are missing from the public/vehicles folder are left out). Bids and comments are kept."),
+          h("div", { class: "ad-list" }, BUILTIN.map(function (v) { return builtinRow(v, rows[v.id]); }))
+        );
+      })
+      .catch(function (e) {
+        body.replaceChildren(errorNote(e, "Couldn't load the built-in cars."));
+      });
+  }
+
+  function builtinRow(v, row) {
+    var inDb = !!(row && row.listed);
+    var photos = inDb ? asList(row.photos) : (v.photos || []);
+    var img = h("span", { class: "ad-live-img ad-thumb is-missing" });
+    var meta = h("span", { class: "ad-sub-meta", text: "Checking photos…" });
+    workingPhotos(photos).then(function (ok) {
+      meta.textContent = ok.length + " of " + photos.length + " photos load" + (inDb ? " · saved in the database" : " · from vehicles.js");
+      if (ok[0]) img.replaceWith(h("img", { class: "ad-live-img", src: ok[0], alt: "", loading: "lazy" }));
+    });
+    var actions = h("div", { class: "ad-actions ad-live-actions" }, [
+      uploadPhotosButton(v, function (urls) { return saveBuiltinPhotos(v, urls); }, loadBuiltin)
+    ]);
+    return h("article", { class: "sf-card ad-live" }, [
+      img,
+      h("div", { class: "ad-live-main" }, [
+        h("a", { class: "ad-sub-title", href: "vehicle.html?id=" + encodeURIComponent(v.id), target: "_blank", rel: "noopener", text: v.title }),
+        meta
+      ]),
+      actions
+    ]);
+  }
+
+  // Resolves with the photos (in order) that actually load
+  function workingPhotos(list) {
+    return Promise.all(list.map(function (src) {
+      return new Promise(function (resolve) {
+        var im = new Image();
+        var t = setTimeout(function () { resolve(false); }, 10000);
+        im.onload = function () { clearTimeout(t); resolve(true); };
+        im.onerror = function () { clearTimeout(t); resolve(false); };
+        im.src = src;
+      });
+    })).then(function (ok) {
+      return list.filter(function (src, i) { return ok[i]; });
+    });
+  }
+
+  function saveBuiltinPhotos(v, urls) {
+    return sb.from("auctions").select("*").eq("id", v.id).maybeSingle().then(function (res) {
+      if (res.error) throw res.error;
+      var row = res.data;
+      // Already saved here before: just add to its photos
+      if (row && row.listed) {
+        return sb.from("auctions").update({ photos: asList(row.photos).concat(urls) }).eq("id", v.id).then(function (r) {
+          if (r.error) throw r.error;
+        });
+      }
+      return workingPhotos(v.photos || []).then(function (ok) {
+        var data = {
+          id: v.id,
+          title: v.title,
+          subtitle: v.subtitle || null,
+          location: v.location || null,
+          featured: !!v.featured,
+          ends_at: v.endsAt,
+          seller: v.seller || null,
+          photos: ok.concat(urls),
+          videos: v.videos || [],
+          details: v.details || [],
+          facts: v.facts || [],
+          listed: true
+        };
+        // The database's starting bid / reserve win if the car is already there
+        if (!row) {
+          data.starting_bid = Number(v.currentBid) || 0;
+          data.no_reserve = !!v.noReserve;
+        }
+        return sb.from("auctions").upsert(data, { onConflict: "id" }).then(function (r) {
+          if (r.error) throw r.error;
+        });
+      });
+    });
   }
 
   // Re-crop the cover photo for the home page slider
