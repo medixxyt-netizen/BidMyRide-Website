@@ -441,6 +441,7 @@
     featureStatus: featureStatus,
     requestFeature: requestFeature,
     submitListing: submitListing,
+    shrinkPhoto: shrinkPhoto,
     message: message
   };
 })();

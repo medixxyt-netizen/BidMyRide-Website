@@ -1043,6 +1043,7 @@
     } else {
       actions.append(featureButton(a));
     }
+    actions.append(addPhotosButton(a));
     if (a.photos && a.photos[0]) actions.append(coverButton(a));
     actions.append(listedButton(a));
     el.append(actions);
@@ -1066,6 +1067,65 @@
     b.addEventListener("click", function () {
       var on = !a.featured;
       saveAuction(a, { featured: on, featured_fee: on ? B.FEES.featured : null }, b).then(loadLive, function () {});
+    });
+    return b;
+  }
+
+  // Upload more photos to a published car; they're added after its current photos
+  function addPhotosButton(a) {
+    var label = "Add photos";
+    var b = h("button", { type: "button", class: "sf-btn-secondary ad-btn", text: label });
+    var input = h("input", { type: "file", accept: "image/jpeg,image/png,image/webp", multiple: true, hidden: true });
+    b.addEventListener("click", function () { input.click(); });
+    input.addEventListener("change", function () {
+      var files = [].slice.call(input.files || []);
+      input.value = "";
+      if (!files.length) return;
+      var bad = files.filter(function (f) { return !/^image\/(jpeg|png|webp)$/.test(f.type); });
+      if (bad.length) {
+        alert("Only JPG, PNG or WEBP photos can be added (not: " + bad.map(function (f) { return f.name; }).join(", ") + ").");
+        return;
+      }
+      b.disabled = true;
+      var stamp = Date.now().toString(36);
+      var urls = [];
+      var chain = Promise.resolve();
+      files.forEach(function (file, i) {
+        chain = chain.then(function () {
+          b.textContent = "Uploading " + (i + 1) + " of " + files.length + "…";
+          return DB.shrinkPhoto(file).then(function (blob) {
+            var type = blob.type || file.type;
+            var ext = { "image/png": "png", "image/webp": "webp" }[type] || "jpg";
+            var path = a.id + "/extra-" + stamp + "-" + pad(i + 1) + "." + ext;
+            return sb.storage.from(MEDIA_BUCKET).upload(path, blob, { upsert: true, contentType: type }).then(function (u) {
+              if (u.error) throw u.error;
+              urls.push(publicUrl(path, stamp));
+            });
+          });
+        });
+      });
+      chain
+        .then(function () {
+          b.textContent = "Saving…";
+          // Read the current list again so nothing added meanwhile is lost
+          return sb.from("auctions").select("photos").eq("id", a.id).single();
+        })
+        .then(function (res) {
+          if (res.error) throw res.error;
+          var photos = (res.data.photos || []).concat(urls);
+          return sb.from("auctions").update({ photos: photos }).eq("id", a.id).then(function (r) {
+            if (r.error) throw r.error;
+          });
+        })
+        .then(function () {
+          alert(files.length + " photo" + (files.length > 1 ? "s" : "") + " added to \"" + a.title + "\".");
+          loadLive();
+        })
+        .catch(function (e) {
+          b.disabled = false;
+          b.textContent = label;
+          alert(DB.message(e, "Couldn't add the photos."));
+        });
     });
     return b;
   }
